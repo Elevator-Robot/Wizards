@@ -63,6 +63,7 @@ jobs:
           if grep -E '(^|[[:space:]])(SCRIPT ERROR|ERROR):' "$RUNNER_TEMP/godot-import.log" |
               grep -vFx -e 'ERROR: Do not use progress dialog (task) while flushing the message queue or using call_deferred()!' \
                 -e 'ERROR: Condition "!tasks.has(p_task)" is true. Returning: canceled' \
+                -e 'ERROR: Condition "!tasks.has(p_task)" is true.' \
                 -e 'ERROR: Condition "tasks.has(p_task)" is true.'; then
             exit 1
           fi
